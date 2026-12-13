@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#161b19"><title>Saltivka · Private world</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f8f5df;background:#161e1c;font-family:system-ui,sans-serif}
+main{height:100dvh;padding:9vw;display:flex;justify-content:center;flex-direction:column}
+small{font:12px monospace;text-transform:uppercase;letter-spacing:2px;color:#ffd159}
+h1{font-size:clamp(62px,12vw,180px);letter-spacing:-.075em;text-transform:uppercase;line-height:1;margin:.15em 0}
+p{font-size:16px;max-width:25em;line-height:1.6}progress{margin-top:1.5em;width:min(75vw,325px);height:5px;accent-color:#ffd159}
+</style></head><body><main>
+<small>kharkiv · summer 2021</small><h1>saltivka</h1>
+<p id="status">This world is private. Open the full invite from your sibling.</p><progress hidden></progress></main>
+<script type="module">
+const key=location.hash.slice(1),message=document.querySelector('#status'),bar=document.querySelector('progress')
+function raw(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function blob(b,type){return URL.createObjectURL(new Blob([b],{type}))}
+async function unlock(){
+ if(!/^[0-9a-f]{64}$/.test(key))return
+ message.textContent='Opening your shared world…';bar.hidden=false
+ const cipher=await crypto.subtle.importKey('raw',Uint8Array.from(key.match(/../g),v=>parseInt(v,16)),'AES-GCM',false,['decrypt'])
+ const response=await fetch('./da077e153eff51a8.bin')
+ if(!response.ok)throw Error('unavailable')
+ const b=new Uint8Array(await response.arrayBuffer())
+ const app=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},cipher,b.subarray(12))
+ const data=await new Response(new Blob([app]).stream().pipeThrough(new DecompressionStream('gzip'))).json()
+ const {manifest,privateFiles,cfg}=data
+ for(const [k,file] of Object.entries(privateFiles))manifest[k].path=blob(raw(file),manifest[k].type)
+ const html=data.html.replace('__ARRIVAL__',blob(raw(data.plate),'image/jpeg')).replace('__CREDITS__',blob(data.credits,'text/plain;charset=utf-8'))
+ const doc=new DOMParser().parseFromString(html,'text/html')
+ document.head.replaceChildren(...doc.head.childNodes)
+ const style=document.createElement('style');style.textContent=data.css;document.head.append(style)
+ document.body.replaceChildren(...doc.body.childNodes)
+ window.SALT_PAIR=cfg;window.SALTIVKA_WEB=manifest
+ const url=blob(data.js,'text/javascript')
+ try{await import(url)}finally{URL.revokeObjectURL(url)}
+}
+unlock().catch(e=>{
+ bar.hidden=true
+ message.textContent=e.name==='OperationError'?'This invite is invalid. Open the original link.':'Could not open the world. Check your connection, then reload.'
+ const hint=document.getElementById('loadMessage')
+ if(hint)hint.textContent=message.textContent
+})
+</script></body></html>
