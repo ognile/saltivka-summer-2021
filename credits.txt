@@ -3,6 +3,9 @@ map geometry © openstreetmap contributors, odbL 1.0
 https://www.openstreetmap.org/copyright
 https://opendatacommons.org/licenses/odbl/1-0/
 the derived map data is in map.json on this site.
+the 2022 r8 is an original model added to the summer 2021 setting. the plate and engine audio are fictional.
+reference drawing https://www.audi.com/en/publications/dimensions/dimensions-r8-coupe-performance-1448/download
+trim reference https://monarchshowroom.com/listing/2022-audi-r8-v10-performance/
 textures, hdr sky, plant sources and selected furniture and props by poly haven contributors, cc0
 https://polyhaven.com/license
 this is a reconstruction. shop layouts, activities and private interiors include artistic interpretation.
