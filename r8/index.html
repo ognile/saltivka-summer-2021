@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101113">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>kemora grey • saltivka 130</title>
+<style>
+@font-face{font-family:plate;src:url('../assets/bebas-neue-latin-400-normal-9mHNbWWO.woff2') format("woff2");font-display:swap}
+@font-face{font-family:digits;src:url('../assets/ibm-plex-mono-latin-500-normal-DCk7SIos.woff2') format("woff2");font-display:swap}
+@font-face{font-family:body;src:url('../assets/manrope-latin-600-normal-BjJqhYQs.woff2') format("woff2");font-display:swap}
+:root{color-scheme:dark;--ash:#aaacb1;--ink:#f5f5f3;--hair:#34373b;--signal:#ff7257;--paper:#101113}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.54 body,sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(92%,1530px);margin:auto}
+header,footer,.rail,.buttons,.info,.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{min-height:85px;border-bottom:1px solid var(--hair)}
+small,header,footer,.tags,.buttons button,.rail a,.count,.top{font:12px/1.45 digits,monospace;text-transform:uppercase;letter-spacing:.063em}
+header strong{font:28px/1 plate,sans-serif;letter-spacing:.025em}
+header strong:before{content:"";display:inline-block;width:13px;height:19px;background:var(--signal);transform:skew(-21deg);margin:0 13px 0 4px}
+header small{margin-right:auto;border-left:1px solid var(--hair);padding-left:17px}
+a{color:inherit;text-decoration:none}
+a:hover,button:hover{color:var(--signal)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:4px}
+.play{padding:11px 17px;color:var(--paper);background:var(--ink)}
+.play:hover{color:var(--paper);background:var(--signal)}
+.play b,.rail b{font:18px/1 body;margin-left:18px}
+section{display:grid;grid-template-columns:minmax(0,1fr) minmax(265px,23%);column-gap:clamp(32px,4.3vw,81px);margin:clamp(28px,5.75vh,84px) 0 32px;align-items:start}
+figure{grid-row:1/4;margin:0;min-width:0}
+#stage{position:relative;background:#1b1d20;aspect-ratio:5/3;overflow:hidden;isolation:isolate;user-select:none;--x:50%}
+#stage img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#prior{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.rule{position:absolute;top:0;bottom:0;left:var(--x);background:#fff;width:2px;pointer-events:none;box-shadow:0 0 8px #0006}
+.rule i{position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);width:45px;height:45px;background:#101113df;border-radius:50%;border:2px solid white;display:grid;place-items:center}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;cursor:ew-resize;opacity:0;touch-action:pan-y;appearance:none}
+input:focus-visible+.rule i{outline:3px solid var(--signal);outline-offset:3px}
+input::-webkit-slider-thumb{appearance:none;width:2px;height:100%}
+input::-moz-range-thumb{width:1px;height:100%}
+.tags{position:absolute;left:0;right:0;top:0;padding:16px;display:flex;justify-content:space-between;pointer-events:none}
+.tags span{padding:6px 9px;background:#0c0d10d9;color:#fff}
+.rail{margin-top:15px;flex-wrap:wrap}
+.rail small,footer,.top,header small{color:var(--ash)}
+.top{margin-bottom:19px;gap:9px;font-size:clamp(10px,.78vw,12px);letter-spacing:.025em}
+.top:before{content:"";height:1px;width:18px;background:var(--signal)}
+.top span{margin-right:auto}
+h1{margin:0;font:clamp(60px,6.6vw,104px)/.89 plate,sans-serif;letter-spacing:-.015em}
+h1 span{color:var(--ash);display:block;font:clamp(24px,2.15vw,34px)/1.14 body,sans-serif;letter-spacing:-.04em;margin-top:9px}
+nav{display:flex;flex-direction:column;margin:clamp(19px,4vh,44px) 0 18px}
+button{cursor:pointer;font:inherit;background:none;color:var(--ash);border:0;padding:0}
+nav button{border-top:1px solid var(--hair);padding:11px 0;display:flex;align-items:center;gap:17px;text-align:left}
+nav button:last-child{border-bottom:1px solid var(--hair)}
+nav button:after{margin-left:auto;content:"↗";opacity:0;color:var(--signal)}
+nav [aria-pressed=true]{color:var(--ink)}
+nav [aria-pressed=true]:after{opacity:1}
+nav button small{font-size:11px;color:#81858a}
+nav [aria-pressed=true] small{color:var(--signal)}
+.buttons{justify-content:flex-start;gap:20px}
+.buttons button{border-bottom:1px solid;padding-bottom:4px;color:var(--ink)}
+.buttons button:hover{color:var(--signal)}
+aside{align-self:end}
+footer{padding:23px 0 28px;border-top:1px solid var(--hair);font-size:11px;flex-wrap:wrap}
+footer a{text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
+@media(max-width:980px){
+ section{display:flex;flex-direction:column;gap:20px;margin:28px 0 25px}
+ figure,nav,.title,aside{width:100%}
+ header{min-height:72px}
+ h1{font-size:55px;display:flex;align-items:baseline;gap:15px;flex-wrap:wrap}
+ h1 span{font-size:25px;margin:0}
+ .top{margin-bottom:10px}
+ nav{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;margin:0}
+ nav button{font-size:14px;gap:11px;padding:13px 0}
+ nav button:last-child{border-bottom:0}
+ .rail{margin-top:13px}
+}
+@media(max-width:670px){
+ main{width:92%}
+ section{margin-top:24px;gap:18px}
+ header strong{font-size:23px}
+ header small{display:none}
+ .play{padding:9px 11px}
+ h1{font-size:42px;gap:10px}
+ h1 span{font-size:20px}
+ small,.top,.rail a,.buttons button,.play{font-size:10px}
+ .rail,.buttons{gap:8px}
+ .rail b,.play b{margin-left:4px;font-size:14px}
+ .buttons{justify-content:space-between}
+ #stage{width:100vw;margin-left:-4vw}
+ .rule i{width:36px;height:36px}
+ .tags{padding:9px;font-size:9px}
+ .tags span{padding:5px 8px}
+ nav button{font-size:13px;gap:8px}
+ footer{gap:10px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>saltivka 130</strong><small>kharkiv &nbsp; / &nbsp; entrance 03</small><a class="play" href="../?car=OlVA8qo0#r8">play the game <b>↗</b></a></header>
+<section>
+<div class="title"><div class="top"><span>2022 / v10 performance quattro</span></div><h1>audi r8 <span>kemora grey</span></h1></div>
+<figure>
+<div id="stage">
+<img id="current" src="main.jpg" alt="revised r8 parked at entrance 3">
+<img id="prior" src="previous-main.jpg" alt="previous model from the same viewpoint">
+<div class="tags"><span>before</span><span>after</span></div>
+<input aria-label="percentage of previous screenshot visible" type="range" min="0" max="100" value="50">
+<div class="rule"><i><svg viewBox="0 0 32 20" width="27" height="20" fill="none" stroke="white" stroke-width="2"><path d="M11 4 5 10 11 16 M21 4 27 10 21 16"/></svg></i></div>
+</div>
+<figcaption class="rail"><small>drag to compare</small><a id="full" href="main.jpg">full screenshot <b>↗</b></a></figcaption>
+</figure>
+<nav aria-label="camera angles"></nav>
+<aside><div class="buttons"><button data-x="100">before</button><button data-x="50">split view</button><button data-x="0">after</button></div></aside>
+</section>
+<footer><span>in-game captures &nbsp; / &nbsp; 1800 × 1080</span><span>references &nbsp; <a href="https://monarchshowroom.com/listing/2022-audi-r8-v10-performance/">dealer photos</a> &nbsp; <a href="https://www.audi.com/en/publications/dimensions/dimensions-r8-coupe-performance-1448/download">audi drawing</a></span></footer>
+</main>
+<script>
+const shots={"main":"three-quarter","front":"front grille","lamp":"headlight","wheel":"wheel & brake","blade":"side intake","motor":"engine bay","quarter":"passenger side","tail":"rear lights"},find=s=>document.querySelector(s)
+const range=find('input'),stage=find('#stage'),current=find('#current'),prior=find('#prior')
+function setSplit(x){
+ range.value=x
+ stage.style.setProperty('--x',x+'%')
+ find('.tags span').hidden=x<18
+ find('.tags span+span').hidden=x>82
+}
+range.oninput=()=>setSplit(Number(range.value))
+for(const btn of document.querySelectorAll('[data-x]'))btn.onclick=()=>setSplit(Number(btn.dataset.x))
+function select(id){
+ const name=shots[id]
+ current.alt=name+' on the revised model'
+ prior.alt=name+' on the previous model'
+ current.src=find('#full').href=id+'.jpg'
+ prior.src='previous-'+id+'.jpg'
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',String(b.dataset.angle===id))
+}
+Object.entries(shots).forEach(([id,label],index)=>{
+ const b=document.createElement('button'),n=document.createElement('small')
+ b.dataset.angle=id;n.textContent=String(index+1).padStart(2,'0')
+ b.append(n,label);b.onclick=()=>{location.hash=id};find('nav').append(b)
+})
+function show(){const id=location.hash.slice(1);select(Object.hasOwn(shots,id)?id:'main')}
+addEventListener('hashchange',show)
+show()
+</script>
+</body>
+</html>
